@@ -7,7 +7,7 @@ export class LoanContract extends BaseContract {
     loanTermMonths: number;
 
 
-    constructor(contractId: number, clientName: string, isActive: boolean, loanAmount: number, monthlyPayment: number, loanTermMonths: number) {
+    constructor(contractId: string, clientName: string, isActive: boolean, loanAmount: number, monthlyPayment: number, loanTermMonths: number) {
         super(contractId, clientName, isActive);
         this.loanAmount = loanAmount;
         this.monthlyPayment = monthlyPayment;

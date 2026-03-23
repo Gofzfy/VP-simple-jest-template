@@ -14,10 +14,10 @@ describe('Task 3: Unit Tests', () => {
 
     // Task 3.2 Using beforeEach
     beforeEach(() => {
-        baseContrUser = new BaseContract(1, 'Stephan', false);
-        depositContrUser = new DepositContract(2, 'Steven', false, 1000, 4);
-        loanContrUser = new LoanContract(3, 'Steve', false, 1000, 97, 12);
-        insuranceContrUser = new InsuranceContract(4, 'Stanislav', false, 'Health', 30, 2);
+        baseContrUser = new BaseContract('C-01', 'Stephan', false);
+        depositContrUser = new DepositContract('C-02', 'Steven', false, 1000, 4);
+        loanContrUser = new LoanContract('C-03', 'Steve', false, 1000, 97, 12);
+        insuranceContrUser = new InsuranceContract('C-04', 'Stanislav', false, 'Health', 300, 2);
     });
 
     // Task 3.2 Deactivating contract with afterEach
@@ -28,7 +28,7 @@ describe('Task 3: Unit Tests', () => {
 
     test("Base contract", () => {
         currentContractTest = baseContrUser
-        expect(currentContractTest.contractId).toBe(1);
+        expect(currentContractTest.contractId).toBe('C-01');
         expect(currentContractTest.clientName).toBe('Stephan');
         expect(currentContractTest.isActive).toBeFalsy();
         currentContractTest.activate();
@@ -39,7 +39,10 @@ describe('Task 3: Unit Tests', () => {
 
     test('Deposit Contract', () => {
         currentContractTest = depositContrUser
-        currentContractTest.activate();
+        currentContractTest.activate()
+        expect(currentContractTest.clientName).toBe('Steven')
+        expect(currentContractTest.amount).toBe(1000)
+        expect(currentContractTest.interestRate).toBe(4)
         expect(currentContractTest.isActive).toBeTruthy();
         expect(currentContractTest.calculateInterest()).toBe(40);
     });
@@ -47,6 +50,10 @@ describe('Task 3: Unit Tests', () => {
     test('Loan Contract' , () => {
         currentContractTest = loanContrUser
         currentContractTest.activate();
+        expect(currentContractTest.clientName).toBe('Steve')
+        expect(currentContractTest.loanAmount).toBe(1000);
+        expect(currentContractTest.monthlyPayment).toBe(97)
+        expect(currentContractTest.loanTermMonths).toBe(12)
         expect(currentContractTest.isActive).toBeTruthy();
         expect(currentContractTest.calculateTotalPayment()).toBe(1164);
     });
@@ -54,8 +61,11 @@ describe('Task 3: Unit Tests', () => {
     test('Insurance Contract' , () => {
         currentContractTest = insuranceContrUser
         currentContractTest.activate();
+        expect(currentContractTest.clientName).toBe('Stanislav')
+        expect(currentContractTest.insuranceType).toBe('Health')
+        expect(currentContractTest.premium).toBe(300)
+        expect(currentContractTest.termYears).toBe(2)
         expect(currentContractTest.isActive).toBeTruthy();
-        expect(currentContractTest.calculateTotalPremium()).toBe(720);
+        expect(currentContractTest.calculateTotalPremium()).toBe(600);
     });
-
 });

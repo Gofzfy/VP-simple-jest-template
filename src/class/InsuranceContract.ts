@@ -7,7 +7,7 @@ export class InsuranceContract extends BaseContract {
     termYears: number;
 
 
-    constructor(contractId: number, clientName: string, isActive: boolean, insuranceType: string, premium: number, termYears: number) {
+    constructor(contractId: string, clientName: string, isActive: boolean, insuranceType: string, premium: number, termYears: number) {
         super(contractId, clientName, isActive);
         this.insuranceType = insuranceType;
         this.premium = premium;
@@ -15,6 +15,6 @@ export class InsuranceContract extends BaseContract {
     }
 
     calculateTotalPremium(): number {
-        return this.premium * this.termYears * 12;
+        return this.premium * this.termYears;
     }
 }
